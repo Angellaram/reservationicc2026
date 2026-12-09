@@ -12,15 +12,18 @@
           <h1><a class="navbar-brand" href="#">Réservations</a></h1>
         </div>
         <div class="navbar-collapse collapse">
-          <ul class="nav navbar-nav">
-            <li th:classappend="${module == 'home' ? 'active' : ''}">
-              <a href="#" th:href="@{/}">Home</a>
-            </li>
-            <li th:classappend="${module == 'artists' ? 'active' : ''}">
-              <a href="#" th:href="@{/artists}">Artists</a>
-            </li>
-          </ul>
-        </div>
+    <ul class="nav navbar-nav">
+        <li th:classappend="${module == 'home' ? 'active' : ''}">
+            <a href="#" th:href="@{/}">Home</a>
+        </li>
+        <li th:classappend="${module == 'artists' ? 'active' : ''}">
+            <a href="#" th:href="@{/artists}">Artists</a>
+        </li>
+        <li sec:authorize="hasRole('ADMIN')">
+            <a th:href="@{/admin}">Administration</a>
+        </li>
+    </ul>
+</div>
 	<div style="float:right">
 	    <p sec:authorize="!isAuthenticated()">Vous n'êtes pas connecté.<br>
 		<a th:href="@{/login}" class="nav-link">Se connecter</a>

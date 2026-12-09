@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fr"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      layout:decorate="~{layouts/main}">
+
+<head>
+    <title>Administration</title>
+</head>
+
+<body>
+
+<!-- Adaptation du back-office Django du Roadmap
+     pour Spring Boot et Thymeleaf. -->
+
+<div layout:fragment="content">
+
+    <h1>Administration - Projet Réservations</h1>
+
+    <p>Bienvenue <span sec:authentication="principal.username"></span> !</p>
+
+    <h2>Gestion du catalogue</h2>
+
+    <ul>
+        <li>
+            <a th:href="@{/artists}">Gestion des artistes</a>
+        </li>
+        <li>
+            <a th:href="@{/artists/create}">Ajouter un artiste</a>
+        </li>
+    </ul>
+
+    <p>
+        <a th:href="@{/}">Retour au site</a>
+    </p>
+
+</div>
+
+</body>
+</html>
