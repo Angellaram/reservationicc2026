@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+import org.springframework.security.access.prepost.PreAuthorize;
 
 
 
@@ -26,7 +27,7 @@ public class ArtistController {
 	@Autowired
 	ArtistService service;
 
-	
+	@PreAuthorize("hasRole('ADMIN')")
 	@DeleteMapping("/artists/{id}")
 	public String delete(@PathVariable long id, Model model) {
 	    Artist existing = service.getArtist(id);
@@ -37,7 +38,7 @@ public class ArtistController {
 	    	    
 	    return "redirect:/artists";
 	}
-	
+	@PreAuthorize("hasRole('ADMIN')")
 	@GetMapping("/artists/create")
 	public String create(Model model) {
 	       if (!model.containsAttribute("artist")) {
@@ -48,6 +49,7 @@ public class ArtistController {
 	    return "artist/create";
 	}
 	
+	@PreAuthorize("hasRole('ADMIN')")
 	@PostMapping("/artists/create")
 	public String store(@Valid @ModelAttribute Artist artist, BindingResult bindingResult, 
 	   Model model, RedirectAttributes redirAttrs) {
@@ -63,7 +65,6 @@ public class ArtistController {
 	    return "redirect:/artists/"+artist.getId();
 	}
 
-
 	@GetMapping("/artists")
 	public String index(Model model) {
 	    List<Artist> artists = service.getAllArtists();
@@ -73,7 +74,8 @@ public class ArtistController {
 		
 	    return "artist/index";
     }
-	    @GetMapping("/artists/{id}")
+
+	@GetMapping("/artists/{id}")
     public String show(Model model, @PathVariable("id") long id) {
 	Artist artist = service.getArtist(id);
 
@@ -82,7 +84,8 @@ public class ArtistController {
 		
         return "artist/show";
     }
-			@GetMapping("/artists/{id}/edit")
+	@PreAuthorize("hasRole('ADMIN')")
+	@GetMapping("/artists/{id}/edit")
 	public String edit(Model model, @PathVariable long id, HttpServletRequest request) {
 		Artist artist = service.getArtist(id);
 
@@ -100,6 +103,7 @@ public class ArtistController {
 		return "artist/edit";
 	}
 	
+	@PreAuthorize("hasRole('ADMIN')")
 	@PutMapping("/artists/{id}/edit")
 	public String update(@Valid @ModelAttribute Artist artist, BindingResult bindingResult,
 		@PathVariable long id, Model model, RedirectAttributes redirAttrs) {
