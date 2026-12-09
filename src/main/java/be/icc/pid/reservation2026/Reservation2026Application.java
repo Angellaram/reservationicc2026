@@ -2,8 +2,10 @@ package be.icc.pid.reservation2026;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.scheduling.annotation.EnableScheduling;
 
 @SpringBootApplication
+@EnableScheduling
 public class Reservation2026Application {
 
 	public static void main(String[] args) {
