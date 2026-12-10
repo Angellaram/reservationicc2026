@@ -6,7 +6,7 @@
 </head>
 <body>
     <div class="container">
-        <div id="notification" th:replace="~{main :: notification}"></div>
+        <div id="notification" th:replace="~{layouts/main :: notification}"></div>
         <div layout:fragment="content">
             <section th:unless="${param.edit != null}">
                 <h2>Mon profil</h2>

@@ -28,16 +28,24 @@ public class ArtistController {
 	ArtistService service;
 
 	@PreAuthorize("hasRole('ADMIN')")
-	@DeleteMapping("/artists/{id}")
-	public String delete(@PathVariable long id, Model model) {
-	    Artist existing = service.getArtist(id);
-		
-	    if(existing!=null) {		
-	    	service.deleteArtist(id);
-	    }
-	    	    
-	    return "redirect:/artists";
+@DeleteMapping("/artists/{id}")
+public String delete(@PathVariable long id, Model model,
+                     RedirectAttributes redirAttrs) {
+    Artist existing = service.getArtist(id);
+
+    if (existing != null) {
+        service.deleteArtist(id);
+
+        redirAttrs.addFlashAttribute(
+            "successMessage", "Artiste supprimé avec succès.");
+    } else {
+        redirAttrs.addFlashAttribute(
+            "errorMessage", "Échec de la suppression de l'artiste !");
+    }
+
+    return "redirect:/artists";
 	}
+
 	@PreAuthorize("hasRole('ADMIN')")
 	@GetMapping("/artists/create")
 	public String create(Model model) {
@@ -64,7 +72,6 @@ public class ArtistController {
 	    redirAttrs.addFlashAttribute("successMessage", "Artiste créé avec succès.");
 	    return "redirect:/artists/"+artist.getId();
 	}
-
 	@GetMapping("/artists")
 	public String index(Model model) {
 	    List<Artist> artists = service.getAllArtists();
